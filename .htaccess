@@ -1,0 +1,14 @@
+# Configuración para Hostinger (Apache/LiteSpeed). Se copia a la raíz del sitio al compilar.
+
+RewriteEngine On
+
+# Forzar HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# bandeco.mx -> www.bandeco.mx (URL canónica del sitio)
+RewriteCond %{HTTP_HOST} ^bandeco.mx$ [NC]
+RewriteRule ^ https://www.bandeco.mx%{REQUEST_URI} [L,R=301]
+
+# Página 404 propia
+ErrorDocument 404 /404.html
